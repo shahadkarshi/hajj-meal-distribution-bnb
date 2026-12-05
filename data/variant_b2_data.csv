@@ -1,0 +1,26 @@
+# AI382 Hajj Optimization Project - Variant B2 Input Data
+# Domain B: Food Distribution from Central Kitchens
+# Method: Integer Programming via Branch and Bound
+
+[COST_MATRIX]
+# Delivery cost in SAR per meal (rows=kitchens, cols=camps)
+,Camp_1,Camp_2,Camp_3
+Kitchen_1,8,14,22
+Kitchen_2,16,11,13
+
+[SUPPLY]
+# Daily production limit (meals/day)
+Kitchen_1,180
+Kitchen_2,170
+
+[DEMAND]
+# Exact daily requirement (meals/day)
+Camp_1,150
+Camp_2,90
+Camp_3,110
+
+[OPERATIONAL_CONSTRAINTS]
+# Joint constraints that break Total Unimodularity
+# Format: description, variable_indices (row-major), rhs
+OC1_SharedLorryFleet,"x11+x23<=190","[0,0,0,0,0,1]",190
+OC2_SharedColdStorage,"x13+x22<=90","[0,0,1,0,1,0]",90
